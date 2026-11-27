@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0ebf8">
+  <title>TopG VIP Suggestions | DETwal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f0ebf8;color:#202124;font-family:Roboto,Arial,sans-serif;padding:28px 16px 60px}
+    .wrap{max-width:680px;margin:auto}.topline{height:10px;background:#673ab7;border-radius:9px 9px 0 0}
+    .panel{background:#fff;border:1px solid #dadce0;border-radius:10px;margin-bottom:12px;overflow:hidden}
+    .intro{padding:25px 26px 22px;border-top:0}.intro h1{font-family:'Google Sans',Roboto,sans-serif;font-size:30px;font-weight:400;line-height:1.25;margin:0 0 14px}
+    .intro p{font-size:14px;line-height:1.6;color:#3c4043;margin:0}.intro .required{color:#d93025;font-size:12px;margin-top:18px}
+    .field{padding:23px 26px}.field h2{font-size:16px;font-weight:500;margin:0 0 7px}.hint{font-size:13px;color:#5f6368;margin:0 0 16px}
+    input[type=text],textarea{width:100%;max-width:100%;border:0;border-bottom:1px solid #dadce0;padding:10px 0;font:14px Roboto;outline:none;background:transparent;border-radius:0}
+    input:focus,textarea:focus{border-bottom:2px solid #673ab7}textarea{min-height:88px;resize:vertical}
+    .options{display:grid;gap:14px}.option{display:flex;gap:12px;align-items:center;font-size:14px;color:#3c4043;cursor:pointer}.option input{accent-color:#673ab7;width:18px;height:18px}
+    .actions{display:flex;align-items:center;justify-content:space-between;margin:15px 0}.submit{background:#673ab7;color:#fff;border:0;border-radius:4px;padding:11px 24px;font-weight:500;cursor:pointer}.submit:disabled{opacity:.55;cursor:wait}
+    .clear{background:none;border:0;color:#673ab7;font-weight:500;cursor:pointer;padding:10px}.privacy{font-size:12px;color:#5f6368;text-align:center;line-height:1.5;margin-top:20px}
+    .status{font-size:14px;margin:6px 0 0;min-height:20px}.success{color:#137333}.error{color:#b3261e}
+    .brand{text-align:center;font-size:12px;color:#5f6368;margin-top:22px}.brand a{color:#673ab7;text-decoration:none}
+    @media(max-width:500px){body{padding:16px 10px 45px}.intro,.field{padding:21px 19px}.intro h1{font-size:25px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="panel">
+      <div class="topline"></div>
+      <section class="intro">
+        <h1>TopG VIP 👑 — Community Suggestions</h1>
+        <p>We want to make TopG VIP more useful for your trading journey. <strong>What should we add to TopG VIP so you can get better help with trading?</strong><br><br>Share your ideas, requests and feedback. Your suggestions will help us plan future sessions and resources.</p>
+        <p class="required">* Indicates required question</p>
+      </section>
+    </div>
+
+    <form id="suggestionForm">
+      <section class="panel field">
+        <h2>Your name (optional)</h2>
+        <p class="hint">How should we address you?</p>
+        <input type="text" id="name" maxlength="80" placeholder="Your answer">
+      </section>
+
+      <section class="panel field">
+        <h2>What should we add to TopG VIP? <span style="color:#d93025">*</span></h2>
+        <p class="hint">Tell us what would genuinely help you improve as a trader.</p>
+        <textarea id="suggestion" required minlength="5" maxlength="2000" placeholder="Type your suggestion here..."></textarea>
+      </section>
+
+      <section class="panel field">
+        <h2>Which area would help you the most? <span style="color:#d93025">*</span></h2>
+        <p class="hint">Choose the closest category.</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="category" value="Trading education" required> Trading education / concept explanations</label>
+          <label class="option"><input type="radio" name="category" value="Live classes"> Live classes / doubt-solving sessions</label>
+          <label class="option"><input type="radio" name="category" value="Market analysis"> Daily market analysis / trade breakdowns</label>
+          <label class="option"><input type="radio" name="category" value="Strategy help"> Strategy building / backtesting</label>
+          <label class="option"><input type="radio" name="category" value="Risk management"> Risk management / trading psychology</label>
+          <label class="option"><input type="radio" name="category" value="Community"> Community discussions / mentorship</label>
+          <label class="option"><input type="radio" name="category" value="Other"> Something else</label>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button class="submit" id="submitBtn" type="submit">Submit</button>
+        <button class="clear" type="reset">Clear form</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="privacy">Your response is submitted securely to DETwal. Other visitors cannot view your submission.</p>
+    <div class="brand">Made for the <a href="../">DETwal</a> trading community</div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const client = window.supabase.createClient(
+      "https://evsnwenvmwhrohyzrjgq.supabase.co",
+      "sb_publishable_Vfy2VLbqRYB_DOsK13iuqA_9-pk4Q5t"
+    );
+    const form = document.getElementById("suggestionForm");
+    const button = document.getElementById("submitBtn");
+    const status = document.getElementById("status");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      status.textContent = "";
+      status.className = "status";
+      const category = form.querySelector('input[name="category"]:checked')?.value;
+      const suggestion = document.getElementById("suggestion").value.trim();
+      const name = document.getElementById("name").value.trim();
+
+      if (!category || suggestion.length < 5) {
+        status.textContent = "Please complete the required questions.";
+        status.classList.add("error");
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Submitting…";
+      try {
+        const { error } = await client.from("topg_vip_suggestions").insert({
+          name: name || null,
+          suggestion,
+          category
+        });
+        if (error) throw error;
+        form.reset();
+        status.textContent = "Your suggestion has been submitted. Thank you for helping improve TopG VIP! 👑";
+        status.classList.add("success");
+      } catch (error) {
+        console.error("Suggestion submission failed:", error);
+        status.textContent = "We couldn't submit your response. Please try again.";
+        status.classList.add("error");
+      } finally {
+        button.disabled = false;
+        button.textContent = "Submit";
+      }
+    });
+  </script>
+</body>
+</html>
